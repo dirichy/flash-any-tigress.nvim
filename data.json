@@ -1,0 +1,31 @@
+{
+  "archive_sha256": "530e6b1a9a4ea5eed2a120cf2aa163c0f9ae36de4149fb4fbbec4173d1dbcf22",
+  "dictionaries": {
+    "tigress.extended.dict.yaml": {
+      "member": "虎码秃版 鼠须管 （Mac）/tigress.extended.dict.yaml",
+      "bytes": 3885,
+      "sha256": "2404ed623e175552fdbf6d409b5dd10bf936e62b75c99734b45df5b6797ebe0f"
+    },
+    "tigress.dict.yaml": {
+      "member": "虎码秃版 鼠须管 （Mac）/tigress.dict.yaml",
+      "bytes": 1500268,
+      "sha256": "21126f7f64d4d0e7711620dd55437f365bf4d9d33166c825e5a5424496759ffa"
+    },
+    "tigress_ci.dict.yaml": {
+      "member": "虎码秃版 鼠须管 （Mac）/tigress_ci.dict.yaml",
+      "bytes": 2444290,
+      "sha256": "852233c7963c1c63e49963ae21c7e44161d18943d4edf54c7dd802b027a43354"
+    },
+    "tigress_simp_ci.dict.yaml": {
+      "member": "虎码秃版 鼠须管 （Mac）/tigress_simp_ci.dict.yaml",
+      "bytes": 58492,
+      "sha256": "cde0332ba5ed17c932ef822a4e36e2aebfca6985968ec539067f7381dee07a27"
+    }
+  },
+  "table": {
+    "path": "lua/flash-any/tables/tigress.tsv",
+    "rows": 251264,
+    "bytes": 3750969,
+    "sha256": "a4b7b34eed87269f81dc823ca4b430ec27d29c3b130747b4b3ad53c085e35d4e"
+  }
+}
