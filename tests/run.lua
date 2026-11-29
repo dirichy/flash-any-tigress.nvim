@@ -78,7 +78,8 @@ end
 for _, case in ipairs({ { "中国人民虎码", "drjdzhmn" }, { "中国人民abc", "drjdabc" } }) do
 	assert(has_span(scan({ case[1] }, case[2]), case[1]), "word codes continue into following text")
 end
-assert(has_span(scan({ "中国人民" }, "drj"), "中国人民"), "partial codes preview complete phrases")
+-- 中国人/drjr and 中国人民/drjd share this prefix; the earlier ending is displayed.
+assert(has_span(scan({ "中国人民" }, "drj"), "中国人"), "overlapping previews prefer the earlier ending")
 assert(#scan({ "中国", "人民" }, "drjd") == 0, "word matches cannot cross lines")
 assert(#scan({ "虎́码" }, "zhmn") == 0, "words cannot skip a combining suffix")
 local overlap = scan({ "中国人民 中国" }, "dgrn")
@@ -104,7 +105,9 @@ vim.api.nvim_buf_set_lines(0, 0, -1, false, { "中国人民虎码 中国" })
 local State = require("flash.state")
 local loop = State.loop
 State.loop = function() end
-local state = require("flash-any").jump({ binary = output })
+local plugin = require("flash-any")
+plugin.setup({ sources = { "tigress" }, binary = output })
+local state = plugin.jump()
 state:update({ pattern = "drjdzhmn", check_jump = false, force = true })
 assert(has_span(state.results, "中国人民虎码"))
 state:hide()

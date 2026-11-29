@@ -12,7 +12,7 @@ omitting the stem column. Word generation and dynamic frequency changes are not 
 
 ## Installation
 
-Requires flash-any.nvim with v13 binary support, Neovim 0.11+, make and a C compiler.
+Requires flash-any.nvim main with the source table interface, Neovim 0.11+ and a C compiler.
 This source itself needs no build. With lazy.nvim:
 
 ```lua
@@ -20,7 +20,7 @@ This source itself needs no build. With lazy.nvim:
   "dirichy/flash-any.nvim",
   branch = "main",
   version = false,
-  build = "make",
+  build = "lua/flash-any/compiler.lua",
   dependencies = {
     "folke/flash.nvim",
     "dirichy/flash-any-tigress.nvim",
@@ -59,11 +59,11 @@ python3 scripts/update.py /path/to/tiger.zip
 ```
 
 Tests require a compiled flash-any.nvim and folke/flash.nvim. If the second path is omitted,
-the core's `.dev/flash.nvim` is used. GitHub Actions runs these tests with pinned dependencies.
+the core's `.dev/flash.nvim` is used. GitHub Actions runs these tests with core main and Flash main.
 Tests build the full dictionary and check imports, characters, overlapping phrases,
 continuation, selectors and real Flash integration. Updating reads four original
-files and writes TSV; `data.json` records original, generated and archive SHA256 hashes. Core notices
-dependency changes and rebuilds the cache for new search instances.
+files and writes TSV; `data.json` records original, generated and archive SHA256 hashes. After changing dictionaries
+or build rules, bump the source version. Restart Neovim after installing updates; for manual data edits, call `require("flash-any").rebuild()`.
 
 For local development, replace `"dirichy/flash-any-tigress.nvim"` with `{ dir = vim.fn.expand("~/flash-any-tigress.nvim") }`.
 

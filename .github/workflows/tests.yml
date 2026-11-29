@@ -13,18 +13,18 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: dirichy/flash-any.nvim
-          ref: 433b7fe3c197e757492f3015693bbf7096423939
+          ref: main
           path: .dev/flash-any.nvim
       - uses: actions/checkout@v4
         with:
           repository: folke/flash.nvim
-          ref: 5f0f270fdc7c5b0c21d903ee85b9cb06f2ac636a
+          ref: main
           path: .dev/flash.nvim
       - uses: rhysd/action-setup-vim@v1
         with:
           neovim: true
           version: v0.11.0
       - name: Build core
-        run: make -C .dev/flash-any.nvim
+        run: nvim --clean -l .dev/flash-any.nvim/lua/flash-any/compiler.lua
       - name: Test dictionary and Flash integration
         run: nvim --clean -l tests/run.lua .dev/flash-any.nvim .dev/flash.nvim

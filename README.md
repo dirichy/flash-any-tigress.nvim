@@ -10,7 +10,7 @@
 
 ## 安装
 
-需要支持 v13 二进制的 flash-any.nvim，以及 Neovim 0.11+、make 和 C 编译器。
+需要支持 source 单表接口的 flash-any.nvim（main），以及 Neovim 0.11+和 C 编译器。
 这个 source 包不需要编译。lazy.nvim 示例：
 
 ```lua
@@ -18,7 +18,7 @@
   "dirichy/flash-any.nvim",
   branch = "main",
   version = false,
-  build = "make",
+  build = "lua/flash-any/compiler.lua",
   dependencies = {
     "folke/flash.nvim",
     "dirichy/flash-any-tigress.nvim",
@@ -58,9 +58,9 @@ python3 scripts/update.py /path/to/tiger.zip
 ```
 
 测试需要已编译的 flash-any.nvim 和 folke/flash.nvim；省略第二个路径时使用核心目录下的 `.dev/flash.nvim`。
-测试构建完整词库，检查导入统计、单字、重叠词组、连续词码、选键及真实 Flash 集成。GitHub Actions 使用固定的依赖提交运行同一套测试。
+测试构建完整词库，检查导入统计、单字、重叠词组、连续词码、选键及真实 Flash 集成。GitHub Actions 使用核心 main 和 Flash main 运行同一套测试。
 更新脚本读取四份原始词典并生成 TSV，`data.json` 记录压缩包、原文件和生成表的 SHA256。
-更新文件后，新的搜索实例会由核心按依赖变化重建缓存。
+修改码表或构建规则后须同步更新 source 的 version，安装更新后重启 Neovim；手动改数据可调用 `require("flash-any").rebuild()`。
 
 本地开发时，可将依赖 `"dirichy/flash-any-tigress.nvim"` 换成 `{ dir = vim.fn.expand("~/flash-any-tigress.nvim") }`。
 
